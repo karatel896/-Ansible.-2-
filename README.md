@@ -22,99 +22,74 @@
 
 ---
 
-### Задание 1.2
-
-`Установка пакета tuned для Ubuntu 24.04`
-   Ввод следующих команд в терминале:
-1. `sudo apt update`
-2. `sudo apt install tuned`
-    Снимок экрана к заданию № 1.2: ![alt text](https://github.com/karatel896/-Ansible.-2-/blob/main/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%20%D0%BE%D1%82%202026-08-14%2018-16-58.png)
-'Запуск tuned в качестве демона`
-   Ввод следующих команд в терминале:
-1. `sudo systemctl start tuned`
-`Добавить tuned в автозагрузку`
-1. `sudo systemctl enable tuned`
-### Задание 1.3
-Содержимое переменной по пути /etc/update-motd.d/99-custom на снимке экрана к заданию № 1.3: ![alt text](https://github.com/karatel896/-Ansible.-2-/blob/main/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%20%D0%BE%D1%82%202026-08-14%2018-45-07.png)
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота 1](ссылка на скриншот 1)`
-
-
+### Задание 1.1
 ---
+- name: PLAYBOOK 1
+ hosts: webservers
+ become: yes
+ tasks:
+
+ - name: Creates directory
+   file:
+     path: /home/tim/lesson/ansible/kafka
+     state: directory
+     mode: '0755'
+
+ - name: Downloads & Extract archive
+   unarchive:
+     src: https://archive.apache.org/dist/kafka/2.6.3/kafka-2.6.3-src.tgz
+     dest: /home/tim/lesson/ansible/kafka
+     remote_src: yes
+...
+### Задание 1.2
+---
+- name: PLAYBOOK 2
+  hosts: webservers
+  become: yes
+  tasks:
+
+  - name: Install tuned
+    yum:
+      name: tuned
+      state: present
+
+  - name: Start tuned
+    service:
+      name: tuned
+      state: started
+      enabled: yes
+### Задание 1.3
+# Изменяем приветствие системы motd
+---
+- name: PLAYBOOK 3
+ hosts: webservers
+ become: yes
+ vars:
+   greeting: CentOs-7
+ tasks:
+   - name: Changing the greeting of the motd system
+     copy:
+       content: "Welcome to the system {{ greeting }}."
+       dest: /etc/motd
+...
 
 ### Задание 2
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота 2](ссылка на скриншот 2)`
-
-
+# Изменяем приветствие системы motd
 ---
+- name: PLAYBOOK 3
+ hosts: webservers
+ become: yes
 
+ tasks:
+   - name: Changing the greeting of the motd system
+     copy:
+       content: "{{ ansible_facts.fqdn }} {{ ansible_facts.default_ipv4.address }} wishes a good day to the system administrator."
+       dest: /etc/motd
+...
 ### Задание 3
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
-### Задание 4
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
+---
+- name: PLAY 1 
+  hosts: webservers
+  become: yes
+  roles:
+  - myrole
