@@ -7,6 +7,7 @@
 <img width="1208" height="189" alt="image" src="https://github.com/user-attachments/assets/36edd46f-e334-4ea7-81ae-e6fb897bb4e5" />
 
   Задание 3.
+  
 <img width="154" height="80" alt="image" src="https://github.com/user-attachments/assets/d4aa49ee-6505-424a-8e2d-fd85e38eb037" />
 
   Задание 4.
