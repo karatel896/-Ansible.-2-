@@ -1,16 +1,20 @@
-# Домашнее задание к занятию "Кеширование Redis/memcached" - `Фролов Матвей`.
-  Задание 1.
-Пример проблемы, которую может решить кэширование.
-Все проблемы и их следствия связаны с повышением производительности, возьмем как пример онлайн-магазин смартфонов. Во время пика "популярности сайта" онлайн-магазина, из-за "быстрого" поступления нового iPhone, нагрузка на сайт взлетела и "пробила" потолок, который данным магазином не предусмотрен, в результате сайт упал. Во втором сценарии, с использованием онлайн-магазином технологии кэша, первый покупатель купивший айфон (до покупки нагрузка на сайт возрастет) получит желаемое, а всех остальных пользователей данного сайта обслужит кэш, при этом нагрузка останется прежней.
+# Домашнее задание к занятию по лекции "ELK" - `Фролов Матвей`.
+# Задание № 1.
+<img width="789" height="73" alt="cluster_name" src="https://github.com/user-attachments/assets/7e1f754c-76a3-42dd-9569-e6207f1e6063" />
 
-  Задание 2. 
-  
-<img width="1208" height="189" alt="image" src="https://github.com/user-attachments/assets/36edd46f-e334-4ea7-81ae-e6fb897bb4e5" />
+*Изменённый cluster_name*
 
-  Задание 3.
-  
-<img width="154" height="80" alt="image" src="https://github.com/user-attachments/assets/d4aa49ee-6505-424a-8e2d-fd85e38eb037" />
+# Задание № 2.
+<img width="1672" height="993" alt="Console_elastic" src="https://github.com/user-attachments/assets/6a89c015-fb99-47e0-a156-c4f9b9e4d9dd" />
 
-  Задание 4.
-  
-<img width="1477" height="202" alt="image" src="https://github.com/user-attachments/assets/3e626f6a-5f81-4d68-9c80-18c49dce4cdc" />
+*Результат вывода команды GET /_cluster/health?pretty*
+
+# Задание № 3.
+<img width="1681" height="382" alt="Logs_Nginx" src="https://github.com/user-attachments/assets/ea7f4cd1-6159-4fac-9bbf-528e1afbbbdd" />
+
+*скриншот интерфейса Kibana, на котором присутствуют логи Nginx*
+
+# Задание № 4.
+<img width="1673" height="1006" alt="Logs_sent_to_filebeat" src="https://github.com/user-attachments/assets/32fddf19-6223-41ce-9e24-00696869d3a1" />
+
+*Результат команды по запросу логов Nginx через Filebeat*
